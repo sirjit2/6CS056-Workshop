@@ -1,0 +1,103 @@
+@host = http://127.0.0.1:8000/api
+
+### students: 1. create (201)
+# @name createStudent
+POST {{host}}/students
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "apitest@example.com",
+  "phone": "9800000000",
+  "address": "Kathmandu",
+  "date_of_birth": "2004-05-10"
+}
+
+### students: 2. list (200)
+GET {{host}}/students
+Accept: application/json
+
+### students: 3. show one (200)
+GET {{host}}/students/{{createStudent.response.body.$.data.id}}
+Accept: application/json
+
+### students: 4. update (200)
+PUT {{host}}/students/{{createStudent.response.body.$.data.id}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Updated Student",
+  "email": "apitest@example.com",
+  "phone": "9811111111",
+  "address": "Pokhara",
+  "date_of_birth": "2004-05-10"
+}
+
+### students: 5. validation error (422)
+POST {{host}}/students
+Accept: application/json
+Content-Type: application/json
+
+{}
+
+### students: 6. not found (404)
+GET {{host}}/students/9999
+Accept: application/json
+
+### students: 7. delete (204)
+DELETE {{host}}/students/{{createStudent.response.body.$.data.id}}
+Accept: application/json
+
+### courses: 1. create (201)
+# @name createCourse
+POST {{host}}/courses
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Web Development",
+  "description": "Laravel basics",
+  "duration": 12,
+  "fee": 15000,
+  "difficulty": "Medium",
+  "is_active": true
+}
+
+### courses: 2. list (200)
+GET {{host}}/courses
+Accept: application/json
+
+### courses: 3. show one (200)
+GET {{host}}/courses/{{createCourse.response.body.$.data.id}}
+Accept: application/json
+
+### courses: 4. update (200)
+PUT {{host}}/courses/{{createCourse.response.body.$.data.id}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Advanced Web Development",
+  "description": "Laravel APIs",
+  "duration": 14,
+  "fee": 18000,
+  "difficulty": "Hard",
+  "is_active": false
+}
+
+### courses: 5. validation error (422)
+POST {{host}}/courses
+Accept: application/json
+Content-Type: application/json
+
+{}
+
+### courses: 6. not found (404)
+GET {{host}}/courses/9999
+Accept: application/json
+
+### courses: 7. delete (204)
+DELETE {{host}}/courses/{{createCourse.response.body.$.data.id}}
+Accept: application/json
