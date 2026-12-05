@@ -18,3 +18,9 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group.checkbox label { display: inline; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 .inline-form { display: inline; }
+.form-group input[type="password"] { width: 100%; max-width: 400px; padding: 6px; }
+.auth-card { max-width: 440px; margin: 40px auto; }
+.navbar form { display: inline; }
+.navbar .link-btn { background: none; border: 0; color: #ffffff; cursor: pointer; font-size: inherit; margin-left: 20px; padding: 0; }
+.navbar .user-name { color: #9ca3af; margin-left: 20px; }
+.badge { background: #e5e7eb; border-radius: 10px; padding: 2px 8px; font-size: 12px; }

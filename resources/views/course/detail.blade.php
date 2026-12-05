@@ -9,6 +9,8 @@
     <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
     <p><strong>Active:</strong> {{ $course->is_active ? 'Yes' : 'No' }}</p>
 
+    <p><strong>Owner:</strong> {{ $course->user->name }}</p>
+
     <a href="{{ route('courses.edit', $course) }}" class="btn">Edit Course</a>
     <a href="{{ route('courses.index') }}">Back to Courses</a>
 </x-layouts.app>
