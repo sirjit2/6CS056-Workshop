@@ -24,3 +24,7 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .navbar .link-btn { background: none; border: 0; color: #ffffff; cursor: pointer; font-size: inherit; margin-left: 20px; padding: 0; }
 .navbar .user-name { color: #9ca3af; margin-left: 20px; }
 .badge { background: #e5e7eb; border-radius: 10px; padding: 2px 8px; font-size: 12px; }
+.search-box input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+.pagination { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
+.pagination button { background: #2563eb; color: #ffffff; border: 0; border-radius: 4px; padding: 6px 14px; cursor: pointer; font-size: 14px; }
+.pagination button:disabled { background: #9ca3af; cursor: not-allowed; }

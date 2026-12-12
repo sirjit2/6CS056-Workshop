@@ -8,9 +8,48 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
+    private const PER_PAGE = 10;
+
+    // Only returns the page. Students are loaded by JavaScript from data().
     public function index()
     {
-        return view('student.list', ['students' => Student::all()]);
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        // 1. Search term and requested page
+        $search = trim((string) $request->query('search', ''));
+        $page = max(1, (int) $request->query('page', 1));
+
+        // 2. Student query
+        $query = Student::query();
+
+        // 3. Search condition (name, email or phone)
+        if ($search !== '') {
+            $escaped = addcslashes($search, '%_\\');
+            $query->where(function ($q) use ($escaped) {
+                $q->where('name', 'like', '%' . $escaped . '%')
+                  ->orWhere('email', 'like', '%' . $escaped . '%')
+                  ->orWhere('phone', 'like', '%' . $escaped . '%');
+            });
+        }
+
+        // 4. Pagination with take() and skip()
+        $total = (clone $query)->count();
+        $lastPage = max(1, (int) ceil($total / self::PER_PAGE));
+
+        $students = $query->orderBy('id')
+            ->skip(($page - 1) * self::PER_PAGE)
+            ->take(self::PER_PAGE)
+            ->get(['id', 'name', 'email', 'phone']);
+
+        // 5. JSON
+        return response()->json([
+            'students'     => $students,
+            'current_page' => $page,
+            'last_page'    => $lastPage,
+        ]);
     }
 
     public function create()
